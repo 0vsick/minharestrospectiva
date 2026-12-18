@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nossa retrospectiva</title>
+<meta name="claude:search" content="Retrospectiva de namoro interativa no estilo Spotify Wrapped, em formato de rolagem vertical. Seções coloridas com contador de dias juntos, lugares favoritos, números do casal, quiz de múltipla escolha, música especial e uma carta final.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap">
+<style>
+:root{box-sizing:border-box;--ink:#2a0f1e;--cream:#fff3e6;font-family:'Bricolage Grotesque',system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;background:#4a1230;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:#4a1230}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:#ffd95a;z-index:5}
+.slide{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:56px 28px;scroll-snap-align:start}
+.in{width:100%;max-width:480px;opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.on .in{opacity:1;transform:none}
+h1{font-size:clamp(40px,12vw,58px);line-height:.98;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(26px,8vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-bottom:22px}
+p{font-size:18px;line-height:1.4;margin-top:16px;max-width:30ch}
+.big{font-size:clamp(96px,32vw,150px);line-height:.9;font-weight:800;letter-spacing:-.05em}
+.pop{opacity:0}
+.on .pop{opacity:1;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
+.s1{background:#4a1230;color:var(--cream)}
+.s2{background:#ff6b4a;color:var(--ink)}
+.s3{background:#ffd95a;color:var(--ink)}
+.s4{background:#7fe0c3;color:var(--ink)}
+.s5{background:#2d1b69;color:#ffd9ec}
+.s6{background:#ff9ecb;color:var(--ink)}
+.s7{background:#4a1230;color:var(--cream)}
+.s8{background:#8ec5ff;color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;margin:10px 0;font-weight:800;font-size:20px}
+.row span:first-child{width:30px;text-align:center;font-size:26px}
+.row .bar{height:12px;border-radius:6px;background:rgba(42,15,30,.15);overflow:hidden;margin-top:6px}
+.row .bar b{display:block;height:100%;background:var(--ink);border-radius:6px;width:0;transition:width 1s .4s}
+.on .row .bar b{width:var(--w)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid div{background:rgba(42,15,30,.12);border-radius:22px;padding:18px 16px}
+.grid strong{display:block;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.04em}
+.grid small{font-size:15px;display:block;margin-top:6px}
+.disc{width:200px;height:200px;border-radius:50%;margin:0 auto 26px;background:radial-gradient(circle,#2d1b69 0 9%,#ffd9ec 9% 11%,#120610 11% 38%,#241046 38% 40%,#120610 40% 62%,#241046 62% 64%,#120610 64%);animation:spin 5s linear infinite;box-shadow:0 0 0 6px #ff9ecb55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.letter{font-size:19px;line-height:1.5;max-width:32ch}
+button{font:inherit;font-weight:800;font-size:17px;margin-top:26px;padding:14px 24px;border:0;border-radius:99px;background:var(--cream);color:#4a1230;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd95a;outline-offset:3px}
+.q{font-size:clamp(26px,8vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;margin:10px 0 0;padding:16px 18px;border-radius:18px;background:rgba(42,15,30,.12);color:var(--ink);font-size:18px}
+.opt.ok{background:#1f8a5c;color:#fff}
+.opt.no{background:#c43d5a;color:#fff;opacity:.85;animation:shake .4s}
+.opt:disabled{cursor:default}
+.fb{font-size:18px;line-height:1.35;margin-top:16px;min-height:50px;font-weight:700}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.scroll{margin-top:40px;font-size:15px;opacity:.7;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.in{opacity:1;transform:none;transition:none}.pop{opacity:1}.on .pop,.disc,.opt.no,.scroll{animation:none}.row .bar b{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<main id="stage"></main>
+<script>
+// ====== EDITE AQUI: troque pelos dados reais de vocês ======
+const D = {
+  ela: "Ana",
+  eu: "Pedro",
+  inicio: "2023-03-12",
+  anoTitulo: "2026",
+  lugares: [
+    ["🍕","Pizzaria da esquina",42],
+    ["🏖️","Praia de domingo",30],
+    ["🎬","Cinema do shopping",24],
+    ["☕","Café da manhã em casa",18],
+    ["🌳","Parque da cidade",11]
+  ],
+  numeros: [
+    ["587","filmes e séries vistos"],
+    ["12","viagens juntos"],
+    ["2.340","“bom dia” trocados"],
+    ["∞","abraços demorados"]
+  ],
+  // certa = posição da resposta certa (0 = primeira, 1 = segunda...)
+  quiz: [
+    {p:"Onde foi o nosso primeiro beijo?", o:["No cinema","Na praia","Na porta de casa","No parque"], certa:2, msg:"Na porta de casa, depois do jantar. Eu nunca esqueci."},
+    {p:"Qual foi o primeiro filme que assistimos juntos?", o:["Titanic","Divertida Mente","Interestelar","La La Land"], certa:1, msg:"E você chorou mais do que eu. 😂", erro:"Hmm, não foi esse. Tenta de novo! 😉"}
+  ],
+  musica: ["Nossa música","Nome da música — Artista","Tocou no nosso primeiro rolê de carro."],
+  tipo: ["Os Exploradores de Domingo","Vocês trocam qualquer plano por um lugar novo e um sorvete no caminho."],
+  carta: "Obrigado por cada dia ao seu lado. Você faz o ordinário virar a minha parte favorita da semana. Que venham muitos outros anos, e muitas outras retrospectivas."
+};
+// ===========================================================
+
+const dias = Math.max(0, Math.floor((Date.now() - new Date(D.inicio + "T00:00:00")) / 864e5));
+const meses = Math.floor(dias / 30.44);
+const fmt = n => n.toLocaleString("pt-BR");
+
+const secs = [
+ {c:"s1", h:`<h1 class="pop">${D.ela}, sua retrospectiva chegou.</h1><p>${D.anoTitulo} foi muito mais do que dá pra contar. Mas a gente tentou. 💌</p><div class="scroll">role para baixo ↓</div>`},
+ {c:"s2", h:`<h2>Juntos há</h2><div class="big pop" data-count="${dias}">0</div><h2 style="margin-top:12px">dias</h2><p>Isso dá cerca de ${fmt(meses)} meses e ${fmt(dias*24)} horas de companhia.</p>`},
+ {c:"s3", h:`<h2>Seus lugares favoritos</h2>${D.lugares.map(l=>`<div class="row"><span>${l[0]}</span><div style="flex:1"><div>${l[1]}</div><div class="bar"><b style="--w:${l[2]*2}%"></b></div></div><span style="width:auto">${l[2]}x</span></div>`).join("")}`},
+ {c:"s4", h:`<h2>Nossos números</h2><div class="grid">${D.numeros.map(n=>`<div><strong>${n[0]}</strong><small>${n[1]}</small></div>`).join("")}</div>`},
+ ...D.quiz.map((q,qi)=>({c:"s8", h:`<h2>Hora do quiz 🎯</h2><div class="q">${q.p}</div>${q.o.map((t,i)=>`<button class="opt" data-q="${qi}" data-i="${i}">${t}</button>`).join("")}<div class="fb" aria-live="polite"></div>`})),
+ {c:"s5", h:`<div class="disc"></div><h2 style="text-align:center;margin-bottom:6px">${D.musica[0]}</h2><p style="text-align:center;margin:8px auto 0;font-weight:800">${D.musica[1]}</p><p style="text-align:center;margin:8px auto 0;opacity:.85">${D.musica[2]}</p>`},
+ {c:"s6", h:`<h2>Vocês são</h2><h1 class="pop">${D.tipo[0]}</h1><p>${D.tipo[1]}</p>`},
+ {c:"s7", h:`<h2>Uma última coisa</h2><div class="letter">${D.carta}</div><p style="font-weight:800;margin-top:22px">Com amor, ${D.eu} ❤️</p><button id="again">Ver de novo</button>`}
+];
+
+const stage = document.getElementById("stage");
+stage.innerHTML = secs.map(s=>`<section class="slide ${s.c}"><div class="in">${s.h}</div></section>`).join("");
+
+function countUp(el){
+  const to = +el.dataset.count, t0 = performance.now(), d = 1400;
+  (function f(t){const p = Math.min(1,(t-t0)/d); el.textContent = fmt(Math.round(to*(1-Math.pow(1-p,3)))); if(p<1) requestAnimationFrame(f);})(t0);
+}
+const seen = new WeakSet();
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add("on");
+    if(!seen.has(e.target)){ seen.add(e.target); e.target.querySelectorAll("[data-count]").forEach(countUp); }
+  }
+}),{threshold:.45});
+[...stage.children].forEach(s=>io.observe(s));
+
+const prog = document.getElementById("prog");
+function onScroll(){
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+stage.addEventListener("click", e=>{
+  const o = e.target.closest(".opt");
+  if(o){
+    const q = D.quiz[+o.dataset.q], sl = o.closest(".slide"), fb = sl.querySelector(".fb");
+    if(sl.classList.contains("done")) return;
+    if(+o.dataset.i === q.certa){ o.classList.add("ok"); sl.classList.add("done"); fb.textContent = "Acertou! 🎉 " + q.msg; sl.querySelectorAll(".opt").forEach(b=>b.disabled=true); }
+    else { o.classList.add("no"); o.disabled = true; fb.textContent = q.erro || "Quase! Tenta de novo 😉"; }
+    return;
+  }
+  if(e.target.closest("#again")) scrollTo({top:0});
+});
+</script>
+</body>
+</html>
